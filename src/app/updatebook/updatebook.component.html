@@ -1,0 +1,110 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <h3 class="text-center text-warning fw-bold mb-4">
+            ✏️ Update Book
+          </h3>
+
+          <form>
+            <!-- ID -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Book ID</label>
+              <input
+                type="text"
+                class="form-control rounded-3"
+                [(ngModel)]="id"
+                name="id"
+                readonly
+              />
+            </div>
+
+            <!-- Title -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Title</label>
+              <input
+                type="text"
+                class="form-control rounded-3"
+                placeholder="Enter book title"
+                [(ngModel)]="title"
+                name="title"
+              />
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea
+                class="form-control rounded-3"
+                rows="3"
+                placeholder="Enter book description"
+                [(ngModel)]="description"
+                name="description"
+              ></textarea>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Price</label>
+              <input
+                type="number"
+                class="form-control rounded-3"
+                placeholder="Enter price"
+                [(ngModel)]="price"
+                name="price"
+              />
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Category</label>
+              <select
+                class="form-select rounded-3"
+                [(ngModel)]="cata"
+                name="cata"
+              >
+                <option value="0">Please select</option>
+                <option value="1">Computer Science</option>
+                <option value="2">Information Technology</option>
+              </select>
+            </div>
+
+            <!-- File Upload -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Select New Picture</label>
+              <input
+                type="file"
+                name="file_pic"
+                (change)="fileChange($event)"
+                class="form-control rounded-3"
+                accept="image/png, image/jpeg"
+              />
+            </div>
+
+            <!-- Message -->
+            <p class="text-center text-success fw-semibold mb-3">
+              {{ message }}
+            </p>
+
+            <!-- Buttons -->
+            <div class="d-grid gap-2">
+              <button
+                (click)="sendclick()"
+                class="btn btn-warning btn-lg rounded-3"
+              >
+                Update Book
+              </button>
+              <button
+                (click)="deleteclick()"
+                class="btn btn-danger btn-lg rounded-3"
+              >
+                Delete Book
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
